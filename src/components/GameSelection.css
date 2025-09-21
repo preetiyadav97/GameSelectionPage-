@@ -1,0 +1,101 @@
+.game-selection-container {
+  min-height: 100vh;
+  background: #000;
+  color: #00ffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "Orbitron", sans-serif; /* sci-fi font */
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+}
+
+.game-selection {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding: 1rem;
+  scroll-behavior: smooth;
+  max-width: 100%; /* Ensure no overflow in the main container */
+}
+
+.game-selection::-webkit-scrollbar {
+  height: 8px;
+}
+
+.game-selection::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 255, 0.6);
+  border-radius: 10px;
+}
+
+.game-selection::-webkit-scrollbar-track {
+  background: #333;
+}
+
+.scroll-hint {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  animation: pulse 1.5s infinite;
+  text-align: center;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* Ensure the cards are responsive */
+.game-card {
+  width: 250px;
+  min-width: 200px; /* Ensures the cards don't shrink too much */
+  flex-shrink: 0; /* Prevents shrinking */
+  background: #222;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease-in-out;
+}
+
+.game-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-bottom: 4px solid #00ffff;
+}
+
+.game-card:hover {
+  transform: scale(1.05); /* Adds a hover effect */
+}
+
+/* Responsive design tweaks */
+@media (max-width: 768px) {
+  .game-selection {
+    gap: 1rem; /* Smaller gap for mobile screens */
+  }
+  
+  .game-card {
+    width: 200px;
+    min-width: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .game-selection {
+    gap: 0.8rem; /* Smaller gap for small screens */
+  }
+  
+  .game-card {
+    width: 180px;
+    min-width: 140px;
+  }
+}
